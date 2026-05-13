@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional | Rafa Alfarizky</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: #111;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff0000;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav ul li a:hover {
+            color: #ff0000;
+        }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 120px 10% 40px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        section:target {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        :has(section:target:not(#home)) #home {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #ff0000;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .hero-image-slots {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img-card {
+            width: 350px;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+            transition: 0.5s;
+        }
+
+        .profile-img-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.8);
+        }
+
+        .about-text {
+            max-width: 900px;
+            line-height: 1.8;
+            color: #bbb;
+            background: #151515;
+            padding: 40px;
+            border-radius: 10px;
+            border-left: 5px solid #ff0000;
+            text-align: justify;
+        }
+
+        .volleyball-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            border-right: 5px solid #ff0000;
+            max-width: 900px;
+        }
+
+        .volleyball-img {
+            flex: 1;
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .volleyball-info {
+            flex: 1.5;
+            color: #bbb;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .cert-card {
+            background: #111;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .cert-card:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .cert-img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #ff0000;
+            background: #1a1a1a;
+        }
+
+        .card h3 { color: #ff0000; margin-bottom: 10px; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff0000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #b30000;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">RAFA<span>_ALFARIZKY</span></div>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#sertifikat">Sertifikat</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="hero-container">
+            <div class="hero-content hero">
+                <h1>Selamat Datang, Saya <span>Rafa Alfarizky</span></h1>
+                <p>Pengembang Perangkat Lunak dan Gim | SMK Wikrama Bogor | Atlet Bola Voli</p>
+                <a href="#about" class="btn">Pelajari Selengkapnya</a>
+            </div>
+            <div class="hero-image-slots">
+                <img src="12511302 (1).jpg" alt="Rafa Profil" class="profile-img-card">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 style="color: #ff0000; font-size: 2.5rem; margin-bottom: 20px;">Tentang Saya</h2>
+        <div class="about-text">
+            Saya adalah siswa di SMK Wikrama Bogor, anggota dari Rayon Cicurug 6. Saat ini, saya sedang menempuh pendidikan di kompetensi keahlian Pengembangan Perangkat Lunak dan Gim (PPLG). Saya memiliki minat dan fokus yang mendalam pada pengembangan web, khususnya menggunakan teknologi HTML, CSS, JavaScript, dan PHP. Di samping kegiatan akademik, saya juga aktif berkontribusi dalam bidang olahraga sebagai pemain bola voli. Visi profesional saya adalah menjadi seorang Full-Stack Developer yang kompeten dalam membangun solusi digital yang inovatif, efisien, dan memiliki standar keamanan yang tinggi.
+        </div>
+
+        <div class="volleyball-container">
+            <div style="flex: 1;">
+                <img src="voli.png" alt="Bola Voli" class="volleyball-img">
+            </div>
+            <div class="volleyball-info">
+                <h3 style="color: #ff0000; margin-bottom: 10px;">Sejarah Bola Voli</h3>
+                Permainan bola voli diciptakan pada tahun 1895 oleh William G. Morgan, seorang instruktur pendidikan jasmani di YMCA Massachusetts, Amerika Serikat. Awalnya permainan ini dinamakan Mintonette, yang dirancang sebagai olahraga dalam ruangan yang lebih ringan dibandingkan basket untuk para anggota YMCA yang lebih tua.
+                <br><br>
+                Setelah demonstrasi pertandingan pertama pada tahun 1896, nama tersebut diubah menjadi Volleyball (bola voli) karena karakteristik permainannya yang melambungkan bola sebelum menyentuh tanah. Seiring berjalannya waktu, olahraga ini terus berkembang secara global hingga akhirnya resmi dipertandingkan di ajang Olimpiade untuk pertama kalinya pada tahun 1964 di Tokyo.
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 style="color: #ff0000; font-size: 2.5rem; margin-bottom: 30px;">Kompetensi Teknis</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Frontend</h3>
+                <p>Implementasi antarmuka web responsif menggunakan HTML5, CSS3, dan fungsionalitas JavaScript.</p>
+            </div>
+            <div class="card">
+                <h3>Backend</h3>
+                <p>Pemrosesan logika sisi server menggunakan PHP dan pengelolaan basis data SQL.</p>
+            </div>
+            <div class="card">
+                <h3>Tools & Design</h3>
+                <p>Perancangan UI/UX, penggunaan Git, dan kemampuan kerja sama tim.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sertifikat">
+        <h2 style="color: #ff0000; font-size: 2.5rem; margin-bottom: 30px;">Sertifikat</h2>
+        <div class="grid-container">
+            <div class="cert-card">
+                <img src="ser1.png" alt="Sertifikat 1" class="cert-img">
+            </div>
+            <div class="cert-card">
+                <img src="ser2.png" alt="Sertifikat 2" class="cert-img">
+            </div>
+            <div class="cert-card">
+                <img src="ser3.png" alt="Sertifikat 3" class="cert-img">
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
